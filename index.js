@@ -1,170 +1,264 @@
-//  ❗️❗️❗️ Arrays []
+// ❗️❗️❗️ Objects
 
-// const a = 5;
+// const book = {
+//   title: 'The Last Kingdom',
+//   author: 'Bernard Cornwell',
+//   genres: ['historical prose', 'adventure'],
+//   isPublic: false,
+//   rating: 0,
+//   data: {
+//     a: 1,
+//     b: {
+//       test: 'test!!!',
+//       test1: {
+//         d: 10,
+//       },
+//     },
+//     c: 3,
+//   },
+// };
 
-// const numbers = [1, 2, 3];
+// const book1 = {
+//   title: 'The Last Kingdom',
+//   author: 'Bernard Cornwell',
+//   genres: ['historical prose', 'adventure'],
+//   isPublic: false,
+//   rating: 0,
+// };
 
-// const array = [1, 2, 3, 'a', 'b', true, [1, 2], a];
+// console.log(book === book1);
 
-// console.log(array.length);
+// const a = book.title;
+// console.log(a);
+// console.log(book.data.a); // 1
+// console.log(book.data.b.test); // 'test!!!'
 
-// console.log(array[5]);
+// console.log(book.genres);
+// console.log(book['genres']);
+// console.log(book[genres]); // error
 
-// array[5] = 10;
+// const x = 'author';
 
-// console.log(array);
+// console.log(book['author']); //  "Bernard Cornwell"
+// console.log(book[x]); // "Bernard Cornwell"
 
-// for (let i = 0; i < array.length; i += 1) {
-//   console.log(array[i]);
+// console.log(book.x); // undefined
+// console.log(book['x']); // undefined
+
+// console.log(book.data.a); // 1
+// console.log(book['data']['a']); // 1
+
+// console.log(book);
+
+// book.isPublic = true;
+
+// console.log(book);
+
+// book.genres.push('tale');
+// console.log(book);
+
+// console.log(book.price); // undefined;
+
+// book.price = '10$';
+// book['price'] = '10$';
+// console.log(book);
+
+// book.data.d = 'd';
+
+// console.log(book);
+
+// book.x = {};
+
+// book.x.y = 'test'; // error (// book.x = {}; first)
+
+// const name = 'Alona';
+// const age = 35;
+// const a = 'Kyiv';
+
+// const user = {
+//   name: name,
+//   age: age,
+// };
+
+// console.log(user);
+
+// const user = {
+//   name,
+//   age,
+//   city: a,
+// };
+
+// console.log(user);
+
+// const student = {
+//   name: 'John',
+//   email: 'john@gmail.com',
+//   homeWorkResults: [],
+//   //   getName() {
+//   //     // return `Student name is ${student.name}`;
+//   //     return `Student name is ${this.name}`;
+//   //   },
+//   //   getEmail() {
+//   //     // console.log(`Student email is ${student.email}`);
+//   //     console.log(`Student email is ${this.email}`);
+//   //   },
+//   addHomeworkResults(topic, success) {
+//     // const homework = {
+//     //   topic: topic,
+//     //   success: success,
+//     // };
+//     const homework = {
+//       topic,
+//       success,
+//     };
+//     // student.homeWorkResults.push(homework);
+//     this.homeWorkResults.push(homework);
+//   },
+// };
+
+// console.log(student.name);
+// console.log(student.getName());
+// student.getEmail();
+
+// student.addHomeworkResults('JS', false);
+// student.addHomeworkResults('HTML', true);
+// console.log(student.homeWorkResults);
+
+// for (const key in user) {
+//   console.log(key);
+//   //   console.log(user.key); // undefined
+//   console.log(user[key]);
 // }
 
-// for (const item of array) {
-//   console.log(item);
-// //   if (item === 'a') {
-// //     break;
-// //   }
+// console.log(Object.keys(user));
+// console.log(Object.values(user));
+// console.log(Object.entries(user));
+
+// const animal = {
+//   eyes: 2,
+//   legs: 4,
+// };
+
+// console.log(animal);
+
+// const dog1 = {};
+
+// console.log(dog1);
+
+// const dog = Object.create(animal);
+
+// // console.log(dog);
+
+// dog.color = 'brown';
+
+// console.log(dog);
+
+// for (const key in dog) {
+//   //   console.log(key, dog.hasOwnProperty(key));
+//   if (dog.hasOwnProperty(key)) {
+//     console.log(key);
+//   }
 // }
 
-// const b = 5;
-// const c = 5;
-// console.log(b === c); // true
-// const d = b;
-// console.log(d === b); // true
+// console.log(Object.getOwnPropertyDescriptors(user));
+// console.log(Object.getOwnPropertyDescriptors(dog));
 
-// const arr1 = [1, 2, 3];
-// const arr2 = [1, 2, 3];
-// console.log(arr1 === arr2); // false
-// console.log([1, 2, 3] === [1, 2, 3]); // false
-// const arr3 = arr1;
-// console.log(arr3 === arr1); // true
+// Object.defineProperty(user, 'job', {
+//   value: 'developer',
+//   writable: false,
+//   configurable: false,
+//   enumerable: false,
+// });
 
-// arr1[0] = 10;
-// console.log(arr1); // [10, 2, 3]
-// console.log(arr3); // [10, 2, 3]
+// console.log(user);
 
-// arr3[2] = 5;
+// console.log(Object.keys(user));
 
-// console.log(arr1); // [10, 2, 5]
-
-// arr1.length = 0;
-
-// console.log(arr1); // []
-// console.log(arr3); // []
-
-// arr1[5] = 100;
-
-// console.log(arr1);
-
-// for (let item of arr1) {
-//   console.log(item);
+// for (const key in user) {
+//   console.log(key);
 // }
-// console.log(arr1[0]); // undefined
-// console.log(arr1[200]); // undefined
 
-// let arr4 = [1, 3, 5];
-// let arr5 = arr4;
+// user.job = 'tutor'; // error
+// user.city = 'Lviv';
 
-// arr4 = [4, 5, 6];
+// console.log(user);
 
-// console.log(arr4); // [4, 5, 6];
-// console.log(arr5); // [1, 3, 5];
+// delete user.city;
 
-// console.log(arr4 == arr5); // false;
+// console.log(user);
 
-// arr5 = arr4;
+// delete user.job; // error
 
-// console.log(arr4); // [4, 5, 6];
-// console.log(arr5); // [4, 5, 6];
+// console.log(user);
 
-// const e = [1, 2, [3, 4]];
-// const f = [1, 2, [3, 4]];
+const book = {
+  title: 'Test title',
+  author: 'Test author',
+  price: '3$',
+  test: {
+    a: 'test a',
+    b: 'test b',
+    c: 'test c',
+  },
+  rating: 5,
+};
 
-// console.log(e === f); // false;
+// console.log(book.title);
+// console.log(book.author);
+// console.log(book['price']);
 
-// console.log(e[0] === f[0]); // true;
-// console.log(e[2] === f[2]); // false;
+// const {
+//   title,
+//   author: authorName,
+//   price,
+//   test: { a, b, c },
+//   rating,
+//   genres = [],
+// } = book;
+// // const { a, b, c } = test;
 
-// console.log(e[2][0]); // 3;
+// console.log(book);
 
-// ❗️❗️❗️ String method
+// console.log(authorName);
+// console.log(title);
+// console.log(price);
+// console.log(a);
+// console.log(b);
+// console.log(c);
+// console.log(rating);
+// console.log(genres.push('tale'));
+// console.log(genres);
 
-// split
+// const users = [
+//   { name: 'Olha', age: 19 },
+//   { name: 'Ann', age: 45 },
+// ];
 
-// const string = 't-e-s-t';
-// console.log(string.split('-')); // ['t', 'e', 's', 't']
+// for (const user of users) {
+//   console.log(user.name);
+//   console.log(user.age);
+// }
 
-// const string2 = 'test';
-// console.log(string2.split('')); // ['t', 'e', 's', 't']
+// for (const user of users) {
+//   const { name, age } = user;
+//   console.log(name);
+//   console.log(age);
+// }
 
-// const string3 =
-//   'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae!';
-// console.log(string3.split(' ')); // ['Lorem', 'ipsum', 'dolor', 'sit', 'amet,', 'consectetur', 'adipisicing', 'elit.', 'Recusandae!']
+// for (const { name, age } of users) {
+//   console.log(name);
+//   console.log(age);
+// }
 
-// ❗️❗️❗️ Array methods
+// const colors = ['#567480', '#674839', '#245648'];
 
-// const arr = [1, 2, 3];
+// // const [red, green, blue] = colors;
 
-// console.log(typeof arr); // object;
+// // console.log(red);
+// // console.log(colors[0]);
 
-// console.log(Array.isArray(arr)); // true;
+// const [, , blue] = colors;
 
-// const arr1 = ['a', 'b', 'c'];
+// console.log(blue);
 
-// join
-
-// console.log(arr1.join('')); // 'abc'
-// console.log(arr1.join('-')); // 'a-b-c'
-// console.log(arr1.join('*')); // 'a*b*c'
-
-// includes
-// console.log(arr1.includes('a')); // true
-// console.log(arr1.includes('y')); // false
-
-// // indexOf
-// console.log(arr1.indexOf('a')); // 0
-// console.log(arr1.indexOf('y')); // -1
-
-// const arr2 = [];
-
-// // // push
-// console.log(arr2.push(0)); // 1 (length)
-// // // console.log(arr2);
-// const length = arr2.push(1, 2, 3);
-// // // console.log(arr2); // [0, 1, 2, 3]
-// // // console.log(length); // 4
-
-// // // pop;
-// const elem = arr2.pop();
-// // // console.log(arr2); // [0, 1, 2]
-// // // console.log(elem); // 3
-
-// // // unshift
-// const length1 = arr2.unshift(5, 6, 7);
-// // // console.log(arr2); // [5, 6, 7, 0, 1, 2]
-// // // console.log(length1); // 6
-
-// // // shift
-// const elem1 = arr2.shift();
-// // console.log(arr2); // [6, 7, 0, 1, 2]
-// // console.log(elem1); // 5
-
-// // slice
-// const arr3 = arr2.slice(0, 2);
-// console.log(arr2); // [6, 7, 0, 1, 2]
-// console.log(arr3); // [6, 7]
-
-// splice
-// const arr4 = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-// const deleted = arr4.splice(5, 2);
-// console.log(arr4); // [1, 2, 3, 4, 5, 8, 9]
-// console.log(deleted); // [6, 7]
-
-// const arr5 = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-// const deleted1 = arr5.splice(5, 0, 11, 12, 13, 14, 15);
-// console.log(arr5); // [1, 2, 3, 4, 5, 11, 12, 13, 14, 15, 6, 7, 8, 9]
-// console.log(deleted1); // []
-
-// const arr6 = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-// const deleted2 = arr6.splice(5, 2, 11, 12);
-// console.log(arr6); //[1, 2, 3, 4, 5, 11, 12, 8, 9]
-// console.log(deleted2); //[6, 7]
+// console.log(colors[2]);
