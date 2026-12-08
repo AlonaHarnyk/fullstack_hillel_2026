@@ -1,264 +1,238 @@
-// ❗️❗️❗️ Objects
+// SPREAD ...
 
-// const book = {
-//   title: 'The Last Kingdom',
-//   author: 'Bernard Cornwell',
-//   genres: ['historical prose', 'adventure'],
-//   isPublic: false,
-//   rating: 0,
-//   data: {
-//     a: 1,
-//     b: {
-//       test: 'test!!!',
-//       test1: {
-//         d: 10,
-//       },
-//     },
-//     c: 3,
-//   },
-// };
+// const arr1 = [1, 2, 3];
+// const arr2 = [...arr1];
 
-// const book1 = {
-//   title: 'The Last Kingdom',
-//   author: 'Bernard Cornwell',
-//   genres: ['historical prose', 'adventure'],
-//   isPublic: false,
-//   rating: 0,
-// };
+// console.log(arr2);
 
-// console.log(book === book1);
+// const arr3 = [4, 5, [8, 9]];
+// const arr4 = [6, 7];
 
-// const a = book.title;
-// console.log(a);
-// console.log(book.data.a); // 1
-// console.log(book.data.b.test); // 'test!!!'
+// const arr5 = [...arr3, ...arr4, ...arr4];
+// const arr5 = [arr3[0], arr3[1], ...arr3[2], ...arr4, 10];
 
-// console.log(book.genres);
-// console.log(book['genres']);
-// console.log(book[genres]); // error
+// console.log(arr5);
 
-// const x = 'author';
+// const arr6 = arr3.concat(arr3, 5);
 
-// console.log(book['author']); //  "Bernard Cornwell"
-// console.log(book[x]); // "Bernard Cornwell"
+// console.log(arr6);
 
-// console.log(book.x); // undefined
-// console.log(book['x']); // undefined
+// const arr7 = [10, 20, 30];
+// const arr8 = [40, 50];
 
-// console.log(book.data.a); // 1
-// console.log(book['data']['a']); // 1
+// arr7.push(arr8[0]);
+// arr7.push(arr8[1]);
 
-// console.log(book);
+// arr7.push(arr8[0], arr8[1]);
 
-// book.isPublic = true;
+// arr7.push(...arr8);
 
-// console.log(book);
+// console.log(arr7);
 
-// book.genres.push('tale');
-// console.log(book);
+// const obj1 = { a: 1, b: 2 };
+// const obj2 = { c: 3, d: 4 };
 
-// console.log(book.price); // undefined;
+// const obj3 = { ...obj1 };
+// console.log(obj3);
 
-// book.price = '10$';
-// book['price'] = '10$';
-// console.log(book);
+// const obj3 = { ...obj1, ...obj2 };
 
-// book.data.d = 'd';
+// console.log(obj3);
 
-// console.log(book);
+// const obj4 = { a: 1, b: 2 };
+// const obj5 = { c: 3, d: 4 };
+// const obj6 = { b: 10, c: 20, e: 30 };
+// const obj7 = { ...obj4, ...obj6, ...obj5, b: 50 };
 
-// book.x = {};
+// console.log(obj7);
 
-// book.x.y = 'test'; // error (// book.x = {}; first)
+// ... REST
 
-// const name = 'Alona';
-// const age = 35;
-// const a = 'Kyiv';
-
-// const user = {
-//   name: name,
-//   age: age,
-// };
-
-// console.log(user);
-
-// const user = {
-//   name,
-//   age,
-//   city: a,
-// };
-
-// console.log(user);
-
-// const student = {
-//   name: 'John',
-//   email: 'john@gmail.com',
-//   homeWorkResults: [],
-//   //   getName() {
-//   //     // return `Student name is ${student.name}`;
-//   //     return `Student name is ${this.name}`;
-//   //   },
-//   //   getEmail() {
-//   //     // console.log(`Student email is ${student.email}`);
-//   //     console.log(`Student email is ${this.email}`);
-//   //   },
-//   addHomeworkResults(topic, success) {
-//     // const homework = {
-//     //   topic: topic,
-//     //   success: success,
-//     // };
-//     const homework = {
-//       topic,
-//       success,
-//     };
-//     // student.homeWorkResults.push(homework);
-//     this.homeWorkResults.push(homework);
-//   },
-// };
-
-// console.log(student.name);
-// console.log(student.getName());
-// student.getEmail();
-
-// student.addHomeworkResults('JS', false);
-// student.addHomeworkResults('HTML', true);
-// console.log(student.homeWorkResults);
-
-// for (const key in user) {
-//   console.log(key);
-//   //   console.log(user.key); // undefined
-//   console.log(user[key]);
+// function add(a, b) {
+//   console.log(a + b);
 // }
 
-// console.log(Object.keys(user));
-// console.log(Object.values(user));
-// console.log(Object.entries(user));
+// add(1, 2);
 
-// const animal = {
-//   eyes: 2,
-//   legs: 4,
+// function add() {
+//   console.log(arguments);
+//   //   console.log(Array.from(arguments));
+//   let sum = 0;
+//   // for (let i = 0; i < arguments.length; i++) {
+//   //   sum += arguments[i];
+//   // }
+//   for (let num of arguments) {
+//     sum += num;
+//   }
+//   console.log(sum);
+// }
+
+// add(1, 2);
+
+// function add(...args) {
+//   console.log(args);
+//   let sum = 0;
+//   // for (let i = 0; i < args.length; i++) {
+//   //   sum += args[i];
+//   // }
+//   for (let num of args) {
+//     sum += num;
+//   }
+//   console.log(sum);
+// }
+
+// add(1, 2);
+
+// add(1, 2, 5);
+
+// add(1, 2, 3, 4, 5);
+
+// const array = [1, 2, 3, 4, 5];
+// const [one, two, ...arr] = [1, 2, 3, 4, 5];
+
+// console.log(arr);
+
+// const object = {
+//   title: 'Test title',
+//   author: 'Test author',
+//   price: '3$',
+//   rating: 5,
 // };
 
-// console.log(animal);
+// const { title, price, ...obj } = object;
 
-// const dog1 = {};
+// console.log(obj);
 
-// console.log(dog1);
+// const add = function (a, b) {
+//   console.log(arguments);
+//   return a + b;
+// };
 
-// const dog = Object.create(animal);
+// add(4, 44);
 
-// // console.log(dog);
+// const add = (a, b) => {
+//   console.log(arguments); // error
+//   return a + b;
+// };
 
-// dog.color = 'brown';
+// add(100, 50);
 
-// console.log(dog);
+// const add = (a, b) => a + b;
 
-// for (const key in dog) {
-//   //   console.log(key, dog.hasOwnProperty(key));
-//   if (dog.hasOwnProperty(key)) {
-//     console.log(key);
+// const foo = (a, b) => {
+//   return { a, b };
+// };
+
+// const foo = (a, b) => ({ a, b });
+
+// callbacks
+
+// function f1() {
+//   const mark = Number(prompt('What is your mark?'));
+//   if (mark >= 10) {
+//     alert('It is great!');
+//   } else {
+//     alert('You can better!');
+//   }
+// }
+// // f1();
+
+// function f2() {
+//   const mark = Number(prompt('What is your mark?'));
+//   if (mark >= 10) {
+//     alert('It is excellent mark!');
+//   } else {
+//     alert('It is bad mark!');
 //   }
 // }
 
-// console.log(Object.getOwnPropertyDescriptors(user));
-// console.log(Object.getOwnPropertyDescriptors(dog));
+// f2();
 
-// Object.defineProperty(user, 'job', {
-//   value: 'developer',
-//   writable: false,
-//   configurable: false,
-//   enumerable: false,
+// function f3(foo1, foo2) {
+//   const mark = Number(prompt('What is your mark?'));
+//   if (mark >= 10) {
+//     foo1();
+//   } else {
+//     foo2();
+//   }
+// }
+
+// function goodMark() {
+//   alert('It is excellent mark!');
+// }
+
+// function goodMark1() {
+//   alert('It is great!');
+// }
+
+// function badMark() {
+//   alert('It is bad mark!');
+// }
+
+// function badMark1() {
+//   alert('You can better!');
+// }
+
+// f3(goodMark, badMark);
+// f3(goodMark1, badMark1);
+// f3(
+//   function() {
+//     alert('It is excellent mark!');
+//   },
+//   function() {
+//     alert('It is bad mark!');
+//   }
+// );
+
+// ARRAY METHODS
+
+// I - forEach
+// const numbers = [1, 2, 3];
+
+// for (let number of numbers) {
+//   console.log(number);
+//   console.log(numbers.indexOf(number));
+// }
+
+// numbers.forEach((number, index, array) => {
+//     console.log(number);
+//     console.log(index);
+//     console.log(array);
 // });
 
-// console.log(user);
+// const numbers2 = [];
 
-// console.log(Object.keys(user));
-
-// for (const key in user) {
-//   console.log(key);
+// for (let num of numbers) {
+//   const doubledNum = num * 2;
+//   numbers2.push(doubledNum);
 // }
 
-// user.job = 'tutor'; // error
-// user.city = 'Lviv';
+// console.log(numbers2);
 
-// console.log(user);
+// numbers.forEach(number => {
+//   const doubledNum = number * 2;
+//   numbers2.push(doubledNum);
+// });
 
-// delete user.city;
+// console.log(numbers2);
 
-// console.log(user);
+// II - map
+// const numbers = [1, 2, 3];
 
-// delete user.job; // error
+// const numbers2 = numbers.map((number, index, array) => {
+//   return number * 2;
+// });
 
-// console.log(user);
+// console.log(numbers2);
 
-const book = {
-  title: 'Test title',
-  author: 'Test author',
-  price: '3$',
-  test: {
-    a: 'test a',
-    b: 'test b',
-    c: 'test c',
-  },
-  rating: 5,
-};
+const array = ['a', 'b', 'c'];
 
-// console.log(book.title);
-// console.log(book.author);
-// console.log(book['price']);
+// const array2 = array.map(item => item.toUpperCase());
 
-// const {
-//   title,
-//   author: authorName,
-//   price,
-//   test: { a, b, c },
-//   rating,
-//   genres = [],
-// } = book;
-// // const { a, b, c } = test;
+// console.log(array2);
 
-// console.log(book);
+const array3 = array.map(item => {
+  console.log(item.toUpperCase());
+});
 
-// console.log(authorName);
-// console.log(title);
-// console.log(price);
-// console.log(a);
-// console.log(b);
-// console.log(c);
-// console.log(rating);
-// console.log(genres.push('tale'));
-// console.log(genres);
-
-// const users = [
-//   { name: 'Olha', age: 19 },
-//   { name: 'Ann', age: 45 },
-// ];
-
-// for (const user of users) {
-//   console.log(user.name);
-//   console.log(user.age);
-// }
-
-// for (const user of users) {
-//   const { name, age } = user;
-//   console.log(name);
-//   console.log(age);
-// }
-
-// for (const { name, age } of users) {
-//   console.log(name);
-//   console.log(age);
-// }
-
-// const colors = ['#567480', '#674839', '#245648'];
-
-// // const [red, green, blue] = colors;
-
-// // console.log(red);
-// // console.log(colors[0]);
-
-// const [, , blue] = colors;
-
-// console.log(blue);
-
-// console.log(colors[2]);
+console.log(array3);
