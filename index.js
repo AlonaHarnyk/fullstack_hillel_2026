@@ -1,238 +1,299 @@
-// SPREAD ...
+// find
+// const numbers = [1, 2, 3, 4, 5];
 
-// const arr1 = [1, 2, 3];
-// const arr2 = [...arr1];
+// const result = numbers.find((number, index, array) => {
+//   return number > 3;
+// });
 
-// console.log(arr2);
+// const result = numbers.find(number => number > 3);
 
-// const arr3 = [4, 5, [8, 9]];
-// const arr4 = [6, 7];
+// console.log(result);
 
-// const arr5 = [...arr3, ...arr4, ...arr4];
-// const arr5 = [arr3[0], arr3[1], ...arr3[2], ...arr4, 10];
+// const result1 = numbers.find(number => number > 10);
 
-// console.log(arr5);
+// console.log(result1);
 
-// const arr6 = arr3.concat(arr3, 5);
+// filter
+// const numbers = [1, 2, 3, 4, 5];
 
-// console.log(arr6);
+// const filteredArray = numbers.filter((number, index, array) => {
+//   return number > 3;
+// });
 
-// const arr7 = [10, 20, 30];
-// const arr8 = [40, 50];
+// const filteredArray = numbers.filter(number => number > 3);
 
-// arr7.push(arr8[0]);
-// arr7.push(arr8[1]);
+// console.log(filteredArray);
 
-// arr7.push(arr8[0], arr8[1]);
+// const filteredArray1 = numbers.filter(number => number > 10);
 
-// arr7.push(...arr8);
+// console.log(filteredArray1);
 
-// console.log(arr7);
+const students = [
+  {
+    id: 'c1f3a1d2-91e2-4a5f-8b39-12ba4c0e1120',
+    name: 'Mark Spencer',
+    age: 20,
+    email: 'mark.spencer@university.edu',
+    faculty: 'Computer Science',
+    isActive: true,
+    courses: ['Algorithms', 'Math', 'Databases'],
+    averageGrade: 3.6,
+    hobbies: ['gaming', 'reading'],
+    livesInDorm: false,
+    balance: 320.5,
+  },
+  {
+    id: 'a9e21c72-67b4-49fa-8d11-44d0d9a5e9a2',
+    name: 'Anna Kovalenko',
+    age: 19,
+    email: 'anna.kovalenko@university.edu',
+    faculty: 'History',
+    isActive: true,
+    courses: ['English Literature', 'Psychology'],
+    averageGrade: 4.2,
+    hobbies: ['reading', 'yoga', 'painting'],
+    livesInDorm: true,
+    balance: 150.0,
+  },
+  {
+    id: 'f23be9d7-4b11-4af0-9de8-cbaa01f4cfe1',
+    name: 'Nikita Orlov',
+    age: 22,
+    email: 'nikita.orlov@university.edu',
+    faculty: 'Mechanical Engineering',
+    isActive: false,
+    courses: ['Thermodynamics', 'Mechanics', 'Physics'],
+    averageGrade: 3.1,
+    hobbies: ['cars', 'gym'],
+    livesInDorm: true,
+    balance: 80.75,
+  },
+  {
+    id: 'd43fbc19-15d5-42b0-ad77-2f22e9559731',
+    name: 'Sophia Müller',
+    age: 21,
+    email: 'sophia.muller@university.edu',
+    faculty: 'History',
+    isActive: true,
+    courses: ['Design Basics', '3D Modeling', 'Art History'],
+    averageGrade: 4.0,
+    hobbies: ['sketching', 'photography', 'traveling'],
+    livesInDorm: false,
+    balance: 410.0,
+  },
+  {
+    id: 'e8b7c720-9c32-4e96-bf2d-e24bd2daaa45',
+    name: 'Liam Johnson',
+    age: 22,
+    email: 'liam.johnson@university.edu',
+    faculty: 'Computer Science',
+    isActive: false,
+    courses: ['Marketing', 'Finance', 'Management'],
+    averageGrade: 3.4,
+    hobbies: ['gym', 'chess'],
+    livesInDorm: false,
+    balance: 95.2,
+  },
+  {
+    id: '9e73cc24-31fc-47d8-bb3d-b7dc0b8c5ea9',
+    name: 'Emily Carter',
+    age: 20,
+    email: 'emily.carter@university.edu',
+    faculty: 'Biology',
+    isActive: true,
+    courses: ['Genetics', 'Chemistry', 'Ecology'],
+    averageGrade: 4.5,
+    hobbies: ['hiking', 'photography', 'reading'],
+    livesInDorm: true,
+    balance: 520.0,
+  },
+  {
+    id: 'b71e4f52-7d0a-4b05-9e16-9542e0b73adb',
+    name: 'Taras Melnyk',
+    age: 22,
+    email: 'taras.melnyk@university.edu',
+    faculty: 'Computer Science',
+    isActive: false,
+    courses: ['Modern History', 'Sociology'],
+    averageGrade: 3.2,
+    hobbies: ['books', 'violin', 'reading'],
+    livesInDorm: false,
+    balance: 60.0,
+  },
+];
 
-// const obj1 = { a: 1, b: 2 };
-// const obj2 = { c: 3, d: 4 };
+// const activeStudents1 = students.filter(({ isActive }) => isActive);
+// console.log(activeStudents1);
+// const names = activeStudents1.map(({ name }) => name);
+// console.log(names);
 
-// const obj3 = { ...obj1 };
-// console.log(obj3);
+// every;
 
-// const obj3 = { ...obj1, ...obj2 };
+// const result1 = students.every((student, index, array) => student.age > 20); // false
+// const result1 = students.every(({ age }, index, array) => age > 20); // false
+// console.log(result1);
 
-// console.log(obj3);
+// some
 
-// const obj4 = { a: 1, b: 2 };
-// const obj5 = { c: 3, d: 4 };
-// const obj6 = { b: 10, c: 20, e: 30 };
-// const obj7 = { ...obj4, ...obj6, ...obj5, b: 50 };
+// const result2 = students.some(({ age }, index, array) => age > 20); // true
+// console.log(result2);
 
-// console.log(obj7);
+// flatMap
 
-// ... REST
+// const courses = students.map(({ courses }) => courses);
+// console.log(courses);
 
-// function add(a, b) {
-//   console.log(a + b);
-// }
+// const courses = students.flatMap(({ courses }, index, array) => courses);
+// console.log(courses);
 
-// add(1, 2);
+// flat (не перебираючий/функціональний)
 
-// function add() {
-//   console.log(arguments);
-//   //   console.log(Array.from(arguments));
-//   let sum = 0;
-//   // for (let i = 0; i < arguments.length; i++) {
-//   //   sum += arguments[i];
-//   // }
-//   for (let num of arguments) {
-//     sum += num;
+// const arr = [1, 2, [2, 3, [4, 5, [6, 7, [8, 9]]]]];
+// // console.log(arr.flat(4));
+// console.log(arr.flat(Infinity));
+
+// findIndex
+
+// const arr1 = [1, 2, 3, 4, 5];
+
+// const index = arr1.findIndex((num, index, array) => num > 3);
+// console.log(index);
+
+// sort (мутує)
+// toSorted
+
+// const nums = [26, 40, 59, 36, 10];
+
+// console.log(nums.toSorted());
+
+// const nums1 = [26, 3, 40, 59, 5, 36, 4, 10, 1];
+
+// console.log(nums1.toSorted()); // [1, 10, 26, 3, 36, 4, 40, 5, 59]
+
+// console.log(nums1.toSorted((a, b) => a - b)); // 1 -> 100
+// console.log(nums1.toSorted((a, b) => b - a)); // 100 -> 1
+
+// const words = [
+//   'apple',
+//   'cake',
+//   'potato',
+//   'tomato',
+//   'cucumber',
+//   'banana',
+//   'cabbage',
+// ];
+
+// console.log(words.toSorted());
+
+// const words1 = [
+//   'apple',
+//   'cake',
+//   'Potato',
+//   'tomato',
+//   'Cucumber',
+//   'banana',
+//   'Cabbage',
+// ];
+
+// console.log(words1.toSorted()); // ['Cabbage', 'Cucumber', 'Potato', 'apple', 'banana', 'cake', 'tomato']
+
+// console.log(letters1.toSorted((a, b) => a.localeCompare(b))); // a -> z
+// console.log(letters1.toSorted((a, b) => b.localeCompare(a))); // z -> a
+
+// console.log(students.toSorted((a, b) => a.age - b.age));
+// console.log(students.toSorted((a, b) => a.name.localeCompare(b.name)));
+
+// reduce
+
+// const numbers = [2, 6, 3, 8, 30, 34, 25];
+
+// console.log(numbers);
+
+// const sum = numbers.reduce((acc, item, idx) => {
+//   console.log(`Iteration # ${idx + 1}`);
+//   console.log('acc', acc);
+//   console.log('item', item);
+//   const res = acc + item;
+//   console.log('res', res);
+//   return res;
+// }, 0);
+
+// console.log(sum);
+
+// const activeStudents = students.reduce((acc, { isActive, name }) => {
+//   if (isActive) {
+//     acc.push(name);
 //   }
-//   console.log(sum);
-// }
+//   return acc;
+// }, []);
 
-// add(1, 2);
+// console.log(activeStudents);
 
-// function add(...args) {
-//   console.log(args);
-//   let sum = 0;
-//   // for (let i = 0; i < args.length; i++) {
-//   //   sum += args[i];
-//   // }
-//   for (let num of args) {
-//     sum += num;
-//   }
-//   console.log(sum);
-// }
-
-// add(1, 2);
-
-// add(1, 2, 5);
-
-// add(1, 2, 3, 4, 5);
-
-// const array = [1, 2, 3, 4, 5];
-// const [one, two, ...arr] = [1, 2, 3, 4, 5];
-
-// console.log(arr);
-
-// const object = {
-//   title: 'Test title',
-//   author: 'Test author',
-//   price: '3$',
-//   rating: 5,
-// };
-
-// const { title, price, ...obj } = object;
-
-// console.log(obj);
-
-// const add = function (a, b) {
-//   console.log(arguments);
-//   return a + b;
-// };
-
-// add(4, 44);
-
-// const add = (a, b) => {
-//   console.log(arguments); // error
-//   return a + b;
-// };
-
-// add(100, 50);
-
-// const add = (a, b) => a + b;
-
-// const foo = (a, b) => {
-//   return { a, b };
-// };
-
-// const foo = (a, b) => ({ a, b });
-
-// callbacks
-
-// function f1() {
-//   const mark = Number(prompt('What is your mark?'));
-//   if (mark >= 10) {
-//     alert('It is great!');
-//   } else {
-//     alert('You can better!');
-//   }
-// }
-// // f1();
-
-// function f2() {
-//   const mark = Number(prompt('What is your mark?'));
-//   if (mark >= 10) {
-//     alert('It is excellent mark!');
-//   } else {
-//     alert('It is bad mark!');
-//   }
-// }
-
-// f2();
-
-// function f3(foo1, foo2) {
-//   const mark = Number(prompt('What is your mark?'));
-//   if (mark >= 10) {
-//     foo1();
-//   } else {
-//     foo2();
-//   }
-// }
-
-// function goodMark() {
-//   alert('It is excellent mark!');
-// }
-
-// function goodMark1() {
-//   alert('It is great!');
-// }
-
-// function badMark() {
-//   alert('It is bad mark!');
-// }
-
-// function badMark1() {
-//   alert('You can better!');
-// }
-
-// f3(goodMark, badMark);
-// f3(goodMark1, badMark1);
-// f3(
-//   function() {
-//     alert('It is excellent mark!');
+// const grouppedStudents = students.reduce(
+//   (acc, { livesInDorm, name }) => {
+//     if (livesInDorm) {
+//       acc.dorm.push(name);
+//     } else {
+//       acc.notDorm.push(name);
+//     }
+//     return acc;
 //   },
-//   function() {
-//     alert('It is bad mark!');
+//   {
+//     dorm: [],
+//     notDorm: [],
 //   }
 // );
 
-// ARRAY METHODS
+// console.log(grouppedStudents);
 
-// I - forEach
-// const numbers = [1, 2, 3];
+// const grouppedByFaculty = students.reduce((acc, item) => {
+//   // console.log(item.faculty);
+//   // console.log(acc[item.faculty]);
 
-// for (let number of numbers) {
-//   console.log(number);
-//   console.log(numbers.indexOf(number));
-// }
+//   if (!acc[item.faculty]) {
+//     acc[item.faculty] = [];
+//   }
 
-// numbers.forEach((number, index, array) => {
-//     console.log(number);
-//     console.log(index);
-//     console.log(array);
-// });
+//   acc[item.faculty].push(item);
 
-// const numbers2 = [];
+//   return acc;
+// }, {});
 
-// for (let num of numbers) {
-//   const doubledNum = num * 2;
-//   numbers2.push(doubledNum);
-// }
+// console.log(grouppedByFaculty);
 
-// console.log(numbers2);
+// const filteredStudents = students.filter(item => item.isActive);
+// const names = filteredStudents.map(item => item.name);
+// const sortedNames = names.toSorted((a, b) => a.localeCompare(b));
+// console.log(sortedNames);
 
-// numbers.forEach(number => {
-//   const doubledNum = number * 2;
-//   numbers2.push(doubledNum);
-// });
+// const sortedNames = students
+//   .filter(item => item.isActive)
+//   .map(item => item.name)
+//   .toSorted((a, b) => a.localeCompare(b));
 
-// console.log(numbers2);
+// console.log(sortedNames);
 
-// II - map
-// const numbers = [1, 2, 3];
+const hobbies = students.flatMap(item => item.hobbies);
 
-// const numbers2 = numbers.map((number, index, array) => {
-//   return number * 2;
-// });
+console.log(hobbies);
 
-// console.log(numbers2);
-
-const array = ['a', 'b', 'c'];
-
-// const array2 = array.map(item => item.toUpperCase());
-
-// console.log(array2);
-
-const array3 = array.map(item => {
-  console.log(item.toUpperCase());
+const uniqueHobbies = hobbies.filter((item, idx) => {
+  console.log(`Iteration # ${idx + 1}`);
+  console.log(item);
+  console.log(hobbies.indexOf(item));
+  console.log(idx);
+  return hobbies.indexOf(item) === idx;
 });
+console.log(uniqueHobbies);
 
-console.log(array3);
+const uniqueHobbies1 = students
+  .flatMap(item => item.hobbies)
+  .filter((item, idx, array) => {
+    console.log(`Iteration # ${idx + 1}`);
+    console.log(item);
+    console.log(array.indexOf(item));
+    console.log(idx);
+    return array.indexOf(item) === idx;
+  });
+
+console.log(uniqueHobbies1);
